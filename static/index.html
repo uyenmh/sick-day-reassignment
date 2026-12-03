@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sairauspoissaolot – vuorojen uudelleenjako (demo)</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Päivän työnjako</h1>
+      <p class="sub"><span id="date"></span> · demo, kuvitteelliset tiedot</p>
+    </div>
+    <button id="reset" class="ghost">Palauta demo alkuperäiseen tilaan</button>
+  </header>
+
+  <nav id="days" class="days" aria-label="Päivä"></nav>
+
+  <section id="banner" class="banner" hidden></section>
+
+  <main>
+    <section class="board">
+      <div id="timeline" class="timeline"></div>
+      <p class="hint">Kirjaa siivooja sairaaksi nimen vierestä. Klikkaa sitten käyntiä ja valitse, kenelle vuoro tarjotaan.</p>
+      <div class="legend">
+        <span class="chip scheduled">Vuoro hyväksytty</span>
+        <span class="chip unassigned">Ei tekijää</span>
+        <span class="chip offered">Vuoro tarjottu</span>
+        <span class="chip reschedule-sent">Uudelleenajoitusilmoitus lähetetty</span>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel">
+      <p class="empty">Valitse käynti aikajanalta.</p>
+    </aside>
+  </main>
+
+  <section class="log">
+    <h2>Tapahtumaloki</h2>
+    <ul id="events"></ul>
+  </section>
+
+  <dialog id="sick-dialog">
+    <form method="dialog" id="sick-form">
+      <h2 id="sick-title"></h2>
+      <label>Alkaen <strong id="sick-start"></strong></label>
+      <label for="sick-days">Sairausjakson pituus (päivää)</label>
+      <input id="sick-days" type="number" min="1" value="1" required>
+      <p id="sick-period" class="period"></p>
+      <p class="warn">Kirjausta ei voi perua. Sairaaksi ilmoittautunut ei palaa töihin ennen jakson päättymistä.
+        Hänen käyntinsä jakson ajalta siirtyvät tilaan Ei tekijää.</p>
+      <div class="actions">
+        <button type="button" class="ghost" id="sick-cancel">Peruuta</button>
+        <button type="submit" id="sick-confirm">Kirjaa sairaaksi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
